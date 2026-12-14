@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "apex": {
+      "type": "streamable-http",
+      "url": "https://apex.onezero8.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://apex.onezero8.app/oauth/authorize",
+            "tokenUrl": "https://apex.onezero8.app/oauth/token",
+            "registrationUrl": "https://apex.onezero8.app/oauth/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

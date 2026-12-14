@@ -1,0 +1,11 @@
+{
+  "name": "onezero8",
+  "owner": { "name": "onezero8", "url": "https://onezero8.io" },
+  "plugins": [
+    {
+      "name": "apex",
+      "source": "./",
+      "description": "Make brand media with apex from your AI client."
+    }
+  ]
+}
