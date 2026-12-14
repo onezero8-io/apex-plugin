@@ -17,6 +17,8 @@ Agree with the person, briefly:
   600x400, looping, under 1 MB).
 - **Length** for video (1-60 seconds) or GIF (1-8 seconds).
 - **What changes each time** (the props): for example a hook line, three steps, a call to action, a product photo.
+  For each image, say where it sits and what it shows (for example "a full-bleed photo behind the headline" or "a
+  screenshot above the text"), so the template's image slot says what goes there.
 - **What stays fixed**: layout, logo placement, motion.
 
 ## Have apex write it (default)

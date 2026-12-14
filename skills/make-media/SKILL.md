@@ -22,12 +22,25 @@ template, fill in its props, and apex renders it in the brand's colours, type an
   request is about an existing piece.
 - **Fill a template yourself** when the person has given you exact wording or you need precise control:
   1. `list_templates` for the brand; pick the one whose kind and size fit (Reel or story 1080x1920, portrait post
-     1080x1350, square 1080x1080, email 600x400).
+     1080x1350, square 1080x1080, email 600x400). A piece that needs an image needs a template with an image
+     slot: each template's `image_slots` lists the props that take one, whether each is required and what goes there.
   2. Build the spec: `{"template": "tpl_...", "template_version": n, "props": {...}}`, with every required prop and
      no prop longer than its `max_chars` or `max_items`.
-  3. For an image prop, upload the image first with `upload_image` and use the returned `img_...` id.
+  3. For an image prop, use an image the brand already has (`list_uploads`) or upload one with `upload_image`, and
+     use its `img_...` id. See "Images" below for where images come from.
   4. Call `check_spec`. Fix every problem it reports and check again; never argue with a brand rule.
   5. Call `create_asset` with a name the person can find it by.
+
+## Images
+
+- Images come from the team: product photos, screenshots, diagrams, photos of people and places they have the
+  right to use. Upload them with `upload_image` and a name that says what they show, so the engine can pick them later.
+- Follow the brand's guidance on imagery (`get_brand`). Many brands rule out stock photos and AI imagery: never
+  suggest them, search the web for them, or generate them unless the guidance allows it.
+- If a piece needs an image and none of the brand's uploads fits, say what image it needs and ask the person for
+  one. Don't fill the slot with an unrelated upload.
+- If no applied template has an image slot for the layout asked for, say so and offer a new template (the
+  `new-template` skill).
 
 ## Revise a piece
 
