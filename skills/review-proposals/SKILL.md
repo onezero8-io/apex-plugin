@@ -16,3 +16,8 @@ person on the team decides. Your job is to make each decision easy, not to make 
    that proposal; pass their reason when rejecting.
 4. After applying, say what is now in use: the new brand version, the template that can now be used, or the
    guidance the engine will follow from now on.
+5. Pass the person's reason, and `on_behalf_of` when you act for someone, on apply as well as reject: apex
+   records who decided, when and why, and shows it as each proposal's `decision`.
+
+When someone asks who changed a brand or template, or when, read the `history` from `get_brand` or `get_template`:
+each version carries the `decision` on its proposal (applied or rejected, by whom, when and the reason).
