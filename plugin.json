@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "apex",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Make brand media with apex: Reels, carousels, posts and email GIFs from your brand's own templates.",
   "author": { "name": "onezero8", "url": "https://onezero8.io" },
   "homepage": "https://apex.onezero8.app",

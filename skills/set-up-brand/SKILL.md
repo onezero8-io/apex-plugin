@@ -19,6 +19,10 @@ missing. Do not invent brand facts.
 - **Fonts**: roles to `{"family": "<a Google font>", "weights": ["400", "700"]}`, or `{"stack": "Helvetica, Arial,
   sans-serif"}` for a system stack. Only weights the family actually has.
 - **Logos**: roles to SVG text; include `primary`. Plain SVG only: no scripts, no external links or images.
+  A single-colour logo can't show on both light and dark backgrounds, so give each logo as two roles: `<role>` for
+  light backgrounds and `<role>OnDark` for dark ones, for example `primary` (the black or colour version) and
+  `primaryOnDark` (the white or light version). The brand sheet shows each on its own background, and the formats
+  pick the right one. If the brand has only one version, use it as `primary`.
 - **Voice**: a short brief on how the brand writes, which the engine follows.
 - **Rules** (optional): `{"banned": [...words or phrases never used], "max_headline": <characters>}`.
 - **Formats** (optional): built-in formats the brand uses (`reel`, `carousel`, `email_gif`). Most brands use
@@ -30,6 +34,8 @@ missing. Do not invent brand facts.
 2. Call `create_brand` with `name` (new brand) or `brand_id` (next version), the fields above, and a `note` saying
    what this version is or what changed. For a new version, start from `get_brand` and change only what was asked.
 3. If apex refuses (for example a font weight that doesn't exist, or a bad SVG), fix it and try again.
+4. Read `advice` in the result: things apex allows but that will probably look wrong (such as no `primaryOnDark`
+   for a brand that uses the built-in formats). Fix them if you have what's needed, or tell the person.
 
 ## Reply
 
