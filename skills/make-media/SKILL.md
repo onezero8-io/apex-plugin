@@ -42,3 +42,6 @@ template, fill in its props, and apex renders it in the brand's colours, type an
   call `propose_guidance` and tell them it was proposed for a person to apply, not applied.
 - Renders cost credits (image 1, GIF 2, video 1 per second). If apex refuses for lack of credits, say so and give
   the billing link from `get_credits`; don't retry.
+- If apex gets in the way (an error you can't fix, a result that's wrong, something it can't do) or the person has
+  an idea, offer to send it to the apex team with `send_feedback`: `kind` (bug, idea, praise, other), the `message`
+  in their words with the error text for a bug, and `about` (the tool, brand or asset). Send it only if they agree.

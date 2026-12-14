@@ -44,6 +44,11 @@ Then install apex from the plugin list and sign in when asked.
 Add `https://apex.onezero8.app/mcp` as a remote MCP server and sign in. The skills are plain `SKILL.md` files in
 [`skills/`](skills/); copy them wherever your client reads skills.
 
+## Feedback
+
+Tell your agent what went wrong or what would help, and it sends it to the apex team with `send_feedback`.
+We read every one.
+
 ## Docs
 
 [apex.onezero8.app/docs](https://apex.onezero8.app/docs/) covers connecting, API keys and every tool.

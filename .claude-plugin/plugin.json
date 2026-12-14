@@ -1,6 +1,6 @@
 {
   "name": "apex",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Make brand media with apex: Reels, carousels, posts and email GIFs from your brand's own templates. Connects the apex MCP server and adds skills for making media, setting up a brand, new templates and reviewing proposals.",
   "author": { "name": "onezero8", "url": "https://onezero8.io" },
   "homepage": "https://apex.onezero8.app",
