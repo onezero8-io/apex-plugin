@@ -22,7 +22,10 @@ missing. Do not invent brand facts.
   A single-colour logo can't show on both light and dark backgrounds, so give each logo as two roles: `<role>` for
   light backgrounds and `<role>OnDark` for dark ones, for example `primary` (the black or colour version) and
   `primaryOnDark` (the white or light version). The brand sheet shows each on its own background, and the formats
-  pick the right one. If the brand has only one version, use it as `primary`.
+  pick the right one. If the brand has only one version (common when it comes from a website), use it as
+  `primary`, and when it is a dark logo of one or two flat colours, make `primaryOnDark` from the same SVG with its
+  dark fills recoloured to white or the brand's lightest colour; tell the person you made it, since they approve
+  it with the brand. For a detailed or photographic logo, ask them for a light version instead.
 - **Voice**: a short brief on how the brand writes, which the engine follows.
 - **Rules** (optional): `{"banned": [...words or phrases never used], "max_headline": <characters>}`.
 - **Formats** (optional): built-in formats the brand uses (`reel`, `carousel`, `email_gif`). Most brands use
