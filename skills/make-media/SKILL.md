@@ -14,6 +14,11 @@ template, fill in its props, and apex renders it in the brand's colours, type an
 2. If the brand is not ready (no applied version), stop and say so: a person must apply its brand version first
    (see the `set-up-brand` skill).
 
+If you already hold an id, read that one record instead of the whole list: `list_brands` with `id` (`brd_...`), or
+`list_assets` with `id` (`ast_...`, no `brand_id` needed). Both find archived records too, and return an empty list
+when the id is not in the person's teams. `list_assets` needs `brand_id` or `id`; with both, the asset must be that
+brand's.
+
 ## Choose how to make it
 
 - **Let the engine do it (default).** Call `chat` with the brand id and the request in the person's own words,
@@ -28,7 +33,8 @@ template, fill in its props, and apex renders it in the brand's colours, type an
      1080x1350, square 1080x1080, email 600x400). A piece that needs an image needs a template with an image
      slot: each template's `image_slots` lists the props that take one, whether each is required and what goes there.
   2. Build the spec: `{"template": "tpl_...", "template_version": n, "props": {...}}`, with every required prop and
-     no prop longer than its `max_chars` or `max_items`.
+     no prop longer than its `max_chars` or `max_items`. An optional prop you leave out renders empty, never as the
+     template's sample, so give every optional prop the piece should show.
   3. For an image prop, use an image the brand already has (`list_uploads`) or upload one with `upload_image`, and
      use its `img_...` id. See "Images" below for where images come from.
   4. Call `check_spec`. Fix every problem it reports and check again; never argue with a brand rule.
