@@ -15,7 +15,8 @@ person on the team decides. Your job is to make each decision easy, not to make 
 3. Ask the person to decide. Call `apply_proposal` or `reject_proposal` **only on their explicit decision** for
    that proposal; pass their reason when rejecting.
 4. After applying, say what is now in use: the new brand version, the template that can now be used, or the
-   guidance the engine will follow from now on.
+   guidance the engine will follow from now on. Then offer the next step: after a brand, its first template
+   (`new-template`); after a template, a piece made from it (`make-media`).
 5. Pass the person's reason, and `on_behalf_of` when you act for someone, on apply as well as reject: apex
    records who decided, when and why, and shows it as each proposal's `decision`.
 

@@ -13,6 +13,8 @@ template, fill in its props, and apex renders it in the brand's colours, type an
 1. Call `list_brands`. If the person has more than one brand and did not name one, ask which.
 2. If the brand is not ready (no applied version), stop and say so: a person must apply its brand version first
    (see the `set-up-brand` skill).
+3. If no applied template fits the format asked for, the template comes first: say so and follow `new-template`.
+   A new brand has no templates (some use built-in formats: `formats` in `get_brand`). For someone new to apex, `get-started` covers the whole way from brand to piece.
 
 If you already hold an id, read that one record instead of the whole list: `list_brands` with `id` (`brd_...`), or
 `list_assets` with `id` (`ast_...`, no `brand_id` needed). Both find archived records too, and return an empty list
@@ -62,7 +64,9 @@ brand's.
 
 ## Reply
 
-- Say what you made and give the preview link from the result. One or two sentences.
+- Check the result first: names, dates and prices are right, no text is missing, and each image fits its words.
+- Say what you made and give the preview link from the result, then ask what they would change. One or two
+  sentences. The piece is finished when they are happy with it.
 - If the person states a lasting preference ("always", "never", "from now on"), make the change on this piece, then
   call `propose_guidance` and tell them it was proposed for a person to apply, not applied.
 - Renders cost credits (image 1, GIF 2, video 1 per second). If apex refuses for lack of credits, say so and give
