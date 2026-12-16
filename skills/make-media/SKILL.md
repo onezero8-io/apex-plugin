@@ -14,6 +14,11 @@ template, fill in its props, and apex renders it in the brand's colours, type an
 2. If the brand is not ready (no applied version), stop and say so: a person must apply its brand version first
    (see the `set-up-brand` skill).
 
+If you already hold an id, read that one record instead of the whole list: `list_brands` with `id` (`brd_...`), or
+`list_assets` with `id` (`ast_...`, no `brand_id` needed). Both find archived records too, and return an empty list
+when the id is not in the person's teams. `list_assets` needs `brand_id` or `id`; with both, the asset must be that
+brand's.
+
 ## Choose how to make it
 
 - **Let the engine do it (default).** Call `chat` with the brand id and the request in the person's own words,
