@@ -43,4 +43,7 @@ missing. Do not invent brand facts.
 ## Reply
 
 Show the brand sheet link from the result and say plainly that a person on the team must apply the proposal
-(in their AI client with `apply_proposal`, or by asking you to) before media can be made with it.
+(by telling you to, which is `apply_proposal`) before media can be made with it.
+
+Once it is applied, say what comes next: a new brand has no templates, so ask what they want to make first and follow
+`new-template` for that format. After that, pieces take one request each.

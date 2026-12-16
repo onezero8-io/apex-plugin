@@ -45,3 +45,6 @@ put sample wording in the code.
 
 Show the sample render from the result, list the template's props, and say a person must apply the proposal
 before pieces can be made from it.
+
+Once it is applied, offer to make the first real piece from it (the `make-media` skill): the sample only shows the
+layout.
