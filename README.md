@@ -1,6 +1,6 @@
 # apex plugin
 
-Make brand media with [apex](https://apex.onezero8.app) from your AI assistant: Reels, stories, carousels, posts
+Make brand media with [apex](https://apex.onezero8.app) from your AI tool: Reels, stories, carousels, posts
 and email GIFs, made from your brand's own templates in its colours, type and voice.
 
 The plugin connects the apex MCP server and adds five skills:
@@ -57,7 +57,7 @@ codex plugin marketplace add onezero8-io/apex-plugin
 
 Then install apex from the plugin list and sign in when asked.
 
-**Any other assistant**
+**Any other AI tool**
 
 Add `https://apex.onezero8.app/mcp` as a remote MCP server and sign in. The skills are plain `SKILL.md` files in
 [`skills/`](skills/); copy them wherever yours reads skills.
