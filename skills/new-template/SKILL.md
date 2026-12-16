@@ -37,6 +37,10 @@ Only when the person wants to supply the code: read `get_template` on a similar 
 code shape, then call `propose_template` with kind, size, fps, seconds, props, sample props and the TSX. Fix
 whatever the check or type-check reports and try again.
 
+Sample props are used only for the sample render. An optional prop a piece leaves out reaches the component as
+`undefined`: draw nothing for a missing text, list or image, use a neutral fallback for a style choice, and never
+put sample wording in the code.
+
 ## Reply
 
 Show the sample render from the result, list the template's props, and say a person must apply the proposal

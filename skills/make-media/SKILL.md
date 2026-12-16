@@ -33,7 +33,8 @@ brand's.
      1080x1350, square 1080x1080, email 600x400). A piece that needs an image needs a template with an image
      slot: each template's `image_slots` lists the props that take one, whether each is required and what goes there.
   2. Build the spec: `{"template": "tpl_...", "template_version": n, "props": {...}}`, with every required prop and
-     no prop longer than its `max_chars` or `max_items`.
+     no prop longer than its `max_chars` or `max_items`. An optional prop you leave out renders empty, never as the
+     template's sample, so give every optional prop the piece should show.
   3. For an image prop, use an image the brand already has (`list_uploads`) or upload one with `upload_image`, and
      use its `img_...` id. See "Images" below for where images come from.
   4. Call `check_spec`. Fix every problem it reports and check again; never argue with a brand rule.
