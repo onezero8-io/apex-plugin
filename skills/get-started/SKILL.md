@@ -53,7 +53,7 @@ apex doesn't post it for them.
 - End every step with what was made, the link to look at, and the one thing you need from them next.
 - Apply a proposal only when the person clearly says to apply that one. Asking for a piece is not a yes to its
   template. Once applied, carry straight on to the next step.
-- Say before a template or a long video that it can take a few minutes. If `chat` returns `status: "working"`, wait
-  and call `get_thread`; don't send the request again.
+- Say before a template or a long video that it can take a few minutes. If `chat` returns `status: "working"`, tell
+  them the `step` it is on, wait and call `get_thread`; don't send the request again.
 - Renders and conversation use credits. `get_credits` says what is left.
 - The next piece in the same format starts at step 3. Say so once the first is done.

@@ -27,9 +27,13 @@ brand's.
   for example "A Reel announcing our spring sale, ends Sunday". The engine picks the template, writes the props,
   checks the brand's rules and renders. Pass `thread_id` from the reply to continue, and `asset_id` when the
   request is about an existing piece.
+  Leave `effort` at `medium`, its default. Use `high` only for more complex work, such as a new template with custom
+  illustration or many animated scenes: it can take twice as long or more and uses more credits.
   A long request (several pieces, or a new template) may come back with `status: "working"`. Don't send it again:
-  tell the person it's still being made, wait a minute, then call `get_thread` with the `thread_id` until the status
-  is `done` (or `failed`); its reply, assets and previews are the turn's result.
+  tell the person what it's doing (`step`, such as "Writing the template" or "Rendering the sample") and for how long
+  (`seconds`), wait a minute, then call `get_thread` with the `thread_id` until the status is `done` (or `failed`);
+  its reply, assets and previews are the turn's result. If a `failed` reply says the turn was interrupted, look in
+  `list_assets` for anything it finished, then send the message again with the same `thread_id`.
 - **Fill a template yourself** when the person has given you exact wording or you need precise control:
   1. `list_templates` for the brand; pick the one whose kind and size fit (Reel or story 1080x1920, portrait post
      1080x1350, square 1080x1080, email 600x400). A piece that needs an image needs a template with an image
