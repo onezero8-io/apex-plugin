@@ -28,6 +28,9 @@ a 1080x1920 video, about 10 seconds at 30fps. A hook line, then three numbered s
 end card with the logo and a call to action." The engine writes the template, renders a sample and returns a
 proposal.
 
+Most templates come out well at the default `effort`, `medium`. Pass `effort: "high"` only for a more complex one, such
+as custom illustration, a character or many animated scenes; tell the person it will take several minutes.
+
 To change an existing template, call `chat` with what should change, or read it with `get_template` and describe
 the change against its current props.
 
