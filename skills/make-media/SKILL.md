@@ -42,6 +42,10 @@ brand's.
   4. Call `check_spec`. Fix every problem it reports and check again; never argue with a brand rule.
   5. Call `create_asset` with a name the person can find it by.
 
+If a render is refused with `Text does not fit`, the wording is too long for its box, even when `check_spec` passed
+(it only counts characters). Shorten that text and try again; if the person gave exact wording, ask them first. If the
+wording can't change, ask apex through `chat` to revise the template, which a person must then apply.
+
 ## Images
 
 - Images come from the team: product photos, screenshots, diagrams, photos of people and places they have the
