@@ -41,6 +41,9 @@ Sample props are used only for the sample render. An optional prop a piece leave
 `undefined`: draw nothing for a missing text, list or image, use a neutral fallback for a style choice, and never
 put sample wording in the code.
 
+Draw text whose length varies with the kit's `FitText` (`propose_template` shows how). It picks the largest size that
+fits the box, and refuses the render when the text would be too small to read, so try a sample near `max_chars`.
+
 ## Reply
 
 Show the sample render from the result, list the template's props, and say a person must apply the proposal
