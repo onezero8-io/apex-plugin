@@ -11,7 +11,7 @@ Three things, always in this order. Each needs the one before it.
 |---|---|---|---|---|
 | **Brand** | Colours, fonts, logos, voice and rules | Once, then new versions | `create_brand` | a person applies it |
 | **Template** | The layout for one kind of piece, such as a three-step Reel | Once per format | `chat` (or `propose_template`) | a person applies it |
-| **Piece** (apex calls it an asset) | A template filled with words and images, rendered to files | Every time | `chat` (or `create_asset`) | it renders |
+| **Piece** (apex calls it an asset) | A template filled with words and images, rendered to files | Every time | `create_asset` (or `chat`) | it renders |
 
 Brands and templates are proposals until a person decides. **A new brand has no templates**, so its first piece
 always needs a template first, unless the brand offers built-in formats (`formats` in `get_brand`).
@@ -39,7 +39,8 @@ they only said "a post about our sale", suggest one format and what would change
 Finish with the sample and the question: apply it, or change something?
 
 **3. Piece.** Follow `make-media`. Gather what it needs first: the message, the call to action, any date or price,
-and an image if the template takes one. Finish with the preview link and the file links.
+and an image if the template takes one. The words can be theirs, yours or apex's. Finish with the preview link and
+the file links.
 
 **4. Check and revise.** Before calling it done, look at the result: is every name, date and price right, is any
 optional text missing, does each image match its words? Fix what is wrong, then ask the person what they would
