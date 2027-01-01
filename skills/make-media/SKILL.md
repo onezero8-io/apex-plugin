@@ -6,7 +6,7 @@ description: Make or revise brand media with apex, such as a Reel, story, carous
 # Make media with apex
 
 apex renders brand media from a brand's applied templates. You never draw the piece yourself: you choose a
-template, fill in its props, and apex renders it in the brand's colours, type and voice.
+template, fill in its props, and apex renders it in the brand's colours and type.
 
 ## Find the brand
 
@@ -23,14 +23,12 @@ brand's.
 
 ## Choose how to make it
 
-- **Let the engine do it (default).** Call `chat` with the brand id and the request in the person's own words,
-  for example "A Reel announcing our spring sale, ends Sunday". The engine picks the template, writes the props,
-  checks the brand's rules and renders. Pass `thread_id` from the reply to continue, and `asset_id` when the
-  request is about an existing piece.
-  A long request (several pieces, or a new template) may come back with `status: "working"`. Don't send it again:
-  tell the person it's still being made, wait a minute, then call `get_thread` with the `thread_id` until the status
-  is `done` (or `failed`); its reply, assets and previews are the turn's result.
-- **Fill a template yourself** when the person has given you exact wording or you need precise control:
+If it isn't clear which the person wants, write it yourself and show them.
+
+- **Write it yourself** when the content comes from the person or from you: they gave you wording, asked you to write
+  it, or have their own skills, brand voice or notes for it. Use those to write the piece, then have apex render
+  it. What you put in the spec appears exactly as you wrote it. Read the brand's voice and guidance first
+  (`get_brand`); if they disagree with what the person asks for, ask them.
   1. `list_templates` for the brand; pick the one whose kind and size fit (Reel or story 1080x1920, portrait post
      1080x1350, square 1080x1080, email 600x400). A piece that needs an image needs a template with an image
      slot: each template's `image_slots` lists the props that take one, whether each is required and what goes there.
@@ -41,6 +39,14 @@ brand's.
      use its `img_...` id. See "Images" below for where images come from.
   4. Call `check_spec`. Fix every problem it reports and check again; never argue with a brand rule.
   5. Call `create_asset` with a name the person can find it by.
+- **Ask apex to come up with it** when the person has an idea but no content, and wants apex to do the creative work.
+  Call `chat` with the brand id and the request in the person's own words, for example "A Reel announcing our spring
+  sale, ends Sunday". The engine picks the template, writes the props, checks the brand's rules and renders. Pass
+  `thread_id` from the reply to continue, and `asset_id` when the request is about an existing piece.
+  If part of the wording is fixed, put it in quotes and say it is final: apex uses it as given.
+  A long request (several pieces, or a new template) may come back with `status: "working"`. Don't send it again:
+  tell the person it's still being made, wait a minute, then call `get_thread` with the `thread_id` until the status
+  is `done` (or `failed`); its reply, assets and previews are the turn's result.
 
 If a render is refused with `Text does not fit`, the wording is too long for its box, even when `check_spec` passed
 (it only counts characters). Shorten that text and try again; if the person gave exact wording, ask them first. If the
@@ -68,7 +74,8 @@ wording can't change, ask apex through `chat` to revise the template, which a pe
 
 ## Reply
 
-- Check the result first: names, dates and prices are right, no text is missing, and each image fits its words.
+- Check the result first. If you can view images, open its `review_url`, one image that shows the whole piece. Names,
+  dates and prices are right, no text is missing, and each image fits its words.
 - Say what you made and give the preview link from the result, then ask what they would change. One or two
   sentences. The piece is finished when they are happy with it.
 - If the person states a lasting preference ("always", "never", "from now on"), make the change on this piece, then

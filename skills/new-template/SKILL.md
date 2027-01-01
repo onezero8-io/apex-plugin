@@ -1,6 +1,6 @@
 ---
 name: new-template
-description: Create a new kind of piece for a brand on apex, such as a new Reel layout, carousel slide, card or email GIF, by having apex write a template. Use when someone asks for a format the brand has no template for yet, or wants to change how a template looks for every future piece.
+description: Create a new kind of piece for a brand on apex, such as a new Reel layout, carousel slide, card or email GIF, by having apex write a template or writing one yourself. Use when someone asks for a format the brand has no template for yet, or wants to change how a template looks for every future piece.
 ---
 
 # Make a new template on apex
@@ -31,10 +31,11 @@ proposal.
 To change an existing template, call `chat` with what should change, or read it with `get_template` and describe
 the change against its current props.
 
-## Write it yourself (advanced)
+## Write it yourself
 
-Only when the person wants to supply the code: read `get_template` on a similar template for the contract and
-code shape, then call `propose_template` with kind, size, fps, seconds, props, sample props and the TSX. Fix
+When the person wants you to design it, or has their own design skills for you to follow: call `template_guide` for
+how to write one that renders well, and read `get_template` on a similar template, if there is one, for the contract
+and code shape. Then call `propose_template` with kind, size, fps, seconds, props, sample props and the TSX. Fix
 whatever the check or type-check reports and try again.
 
 Sample props are used only for the sample render. An optional prop a piece leaves out reaches the component as

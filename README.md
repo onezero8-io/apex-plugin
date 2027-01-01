@@ -10,7 +10,7 @@ The plugin connects the apex MCP server and adds five skills:
 | `get-started` | Takes you from a new brand to a finished piece, one step at a time. |
 | `make-media` | Makes a new piece or revises one, from the brand's templates. |
 | `set-up-brand` | Sets up a brand, or its next version: colours, fonts, logos, voice and rules. |
-| `new-template` | Has apex write a template for a new kind of piece. |
+| `new-template` | Makes a template for a new kind of piece, written by apex or by your own assistant. |
 | `review-proposals` | Shows what is waiting for a decision, and applies or rejects it when you decide. |
 
 You need an apex account: [create one](https://apex.onezero8.app/accounts/signup/) (the first 30 days are free).
@@ -21,6 +21,9 @@ You need an apex account: [create one](https://apex.onezero8.app/accounts/signup
 2. **Template**: the layout for one kind of piece, such as a three-step Reel. Made once for each format you want.
 3. **Piece**: a template filled with your words and images, rendered as a video, image or GIF. Ask for as many as
    you like, and ask for changes until each is right.
+
+Your assistant can write the content with your own skills and notes, and apex renders it word for word. Or ask apex to
+come up with it.
 
 Brands and templates are proposals: you look at a sample, and nothing is made with one until you apply it. A new
 brand has no templates, so make one before your first piece. Not sure where to start? Say "Help me get started with
