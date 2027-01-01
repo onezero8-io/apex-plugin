@@ -28,6 +28,13 @@ a 1080x1920 video, about 10 seconds at 30fps. A hook line, then three numbered s
 end card with the logo and a call to action." The engine writes the template, renders a sample and returns a
 proposal.
 
+Leave `effort` at medium. High can use up to 200 credits for one request and take many minutes, so use it only for
+complex work (custom illustration, many animated scenes), and only after telling the person that, and how many credits
+they have left (`get_credits`), and hearing yes. For a complex template, ask for one scene first and add the rest in later messages.
+
+If it answers `status: "working"`, check with `get_thread` and `wait: 25` up to three times, then stop: tell the person
+it can take several minutes, and check again when they next write.
+
 To change an existing template, call `chat` with what should change, or read it with `get_template` and describe
 the change against its current props.
 

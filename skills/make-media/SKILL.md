@@ -45,8 +45,13 @@ If it isn't clear which the person wants, write it yourself and show them.
   `thread_id` from the reply to continue, and `asset_id` when the request is about an existing piece.
   If part of the wording is fixed, put it in quotes and say it is final: apex uses it as given.
   A long request (several pieces, or a new template) may come back with `status: "working"`. Don't send it again:
-  tell the person it's still being made, wait a minute, then call `get_thread` with the `thread_id` until the status
-  is `done` (or `failed`); its reply, assets and previews are the turn's result.
+  call `get_thread` with the `thread_id` and `wait: 25`, up to three times, until the status is `done` (or `failed`);
+  its reply, assets and previews are the turn's result. If it is still working after that, stop checking: tell the
+  person what it is doing and that it can take several minutes, and check again when they next write. Every check
+  uses up their allowance in this tool.
+  Leave `effort` at medium. High can use up to 200 credits for one request and take many minutes, so use it only for
+  complex work (custom illustration, many animated scenes), and only after telling the person that, and how many credits
+  they have left (`get_credits`), and hearing yes.
 
 If a render is refused with `Text does not fit`, the wording is too long for its box, even when `check_spec` passed
 (it only counts characters). Shorten that text and try again; if the person gave exact wording, ask them first. If the
@@ -80,7 +85,7 @@ wording can't change, ask apex through `chat` to revise the template, which a pe
   sentences. The piece is finished when they are happy with it.
 - If the person states a lasting preference ("always", "never", "from now on"), make the change on this piece, then
   call `propose_guidance` and tell them it was proposed for a person to apply, not applied.
-- Renders cost credits (image 1, GIF 2, video 1 per second). If apex refuses for lack of credits, say so and give
+- Renders cost credits (image 1, GIF 2, video 1 per second), and so does each `chat` request (its `credits_used`). If apex refuses for lack of credits, say so and give
   the billing link from `get_credits`; don't retry.
 - If apex gets in the way (an error you can't fix, a result that's wrong, something it can't do) or the person has
   an idea, offer to send it to the apex team with `send_feedback`: `kind` (bug, idea, praise, other), the `message`
